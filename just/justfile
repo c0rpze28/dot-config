@@ -1,0 +1,33 @@
+# ~/.config/just/justfile
+
+default:
+	@just -g --list
+update:
+	sudo bash ~/bin/update-all.sh
+
+clean:
+	sudo dnf autoremove
+
+update-code:
+	sudo chown -R $(whoami) /usr/share/code/resources/app/out/vs/workbench
+install:
+	sudo dnf in
+
+remove:
+	sudo dnf rm
+
+search: 
+	dnf se
+
+rebuild-nvidia:
+	sudo akmods --kernels $(uname -r) --rebuild
+
+vWinVM:
+    xfreerdp /size:1600x900  /u:Yukari /p:1810212801 /network:auto /gfx /rfx /v:192.168.122.199 /sound:sys:alsa /cert:ignore /log-level:OFF +clipboard
+
+update-no-best:
+    sudo dnf up --refresh --no-best -y && flatpak update -y
+
+spotify-perms:
+    sudo chmod a+wr /var/lib/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify \
+    && sudo chmod a+wr -R /var/lib/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify/Apps
